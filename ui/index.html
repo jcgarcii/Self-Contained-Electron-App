@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
+  <title>Security Check-In</title>
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div id="desk" hidden></div>
+  <form id="setup" hidden>
+    <h1>Set up this desk</h1>
+    <p>Choose a folder every desk can open, such as a shared network drive. That folder is the whole system: there’s no server and no database.</p>
+    <label>Name of the site<input name="site" maxlength="60" required placeholder="Riverside Plant"></label>
+    <label>Name of this desk<input name="desk" maxlength="40" required placeholder="Front gate"></label>
+    <div><strong>Shared folder</strong><p id="folder">None chosen yet</p><button type="button" class="link" id="choose">Choose a folder</button></div>
+    <p class="error" role="alert"></p>
+    <button class="go">Start checking people in</button>
+  </form>
+  <script src="../lib/log.js"></script>
+  <script src="desk.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>

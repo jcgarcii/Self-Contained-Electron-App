@@ -1,0 +1,5 @@
+#desk { min-height: 100vh; }
+#setup { display: grid; gap: 22px; max-width: 680px; padding: 48px 6%; }
+#setup h1 { font-size: 64px; } #setup label { display: grid; gap: 6px; font-weight: 800; }
+#setup input { min-height: 56px; padding: 8px 14px; border: 3px solid var(--ink); border-radius: 0; background: #fff; font-size: 20px; font-weight: 500; }
+#setup #folder { overflow-wrap: anywhere; } #setup .go { justify-self: start; } #setup .error { font-weight: 800; color: #7d2408; } #setup .error:empty { display: none; }

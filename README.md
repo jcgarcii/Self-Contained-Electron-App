@@ -1,33 +1,40 @@
-![Node.js Logo](https://nodejs.org/static/images/logo.svg)
-![Electron Logo](https://electronjs.org/images/electron-logo.svg)
+# Security Check-In
 
-# Security Check-In App
+Visitor and contractor sign-in for sites with more than one entrance. There is no server and no database: every desk shares one folder.
 
-This is a desktop application built with Electron that allows visitors to sign in and out of a company. The app is designed to use the least amount of resources possible, so it writes data to a local server with a file system instead of using an external database.
+It started as an attempt to replace a paper log at a site with two entrances, where neither a server nor a database was on offer.
 
-## Installation
+## How it stays correct without a database
 
-To install the app, simply download the latest release from the [releases page](https://github.com/myusername/check-in-app/releases) and run the installer.
+- **Each desk only adds lines to a file of its own.** Nothing is ever rewritten, so two desks can't overwrite each other.
+- **A sign-out is another line.** Who's inside is worked out by reading every desk's file, so someone can arrive at one gate and leave by another.
+- **Every line is saved on the desk's own computer first.** If the shared folder is out of reach, the desk keeps working and sends what it held when the folder is back.
+- **Repeats and half-written lines are harmless.** Every line has its own ID and is ignored if it was already read or was cut off.
 
-## Usage
+The files are plain CSV, one per desk per month. Opening one in Excel can lock it; the desk holds new lines until it's closed.
 
-To use the app, simply launch it from your desktop or start menu. The app will open a window that allows visitors to enter their name, phone number, and reason for visiting. When the visitor signs out, the app will write the data to a local server with a file system.
+## Use it
 
-## Development
+Unzip the app on each computer and open it. Name the site and the desk, and choose the shared folder. Every person who uses a desk needs permission to write to that folder.
 
-To develop the app, you will need to have Node.js and npm installed on your system. Once you have those installed, you can clone the repository and run the following commands:
+The folder holds names and phone numbers. Limit who can open it, and delete old months when you no longer need them.
+
+## Develop
 
 ```sh
 npm install
-npm start
+npm start        # the desktop app
+npm test         # includes two desks writing at the same time
+npm run build    # a Windows zip in dist/
 ```
 
-This will install the necessary dependencies and launch the app in development mode.
+`ui/demo.html` runs two desks in a browser with a pretend folder. Serve the repository root to open it.
 
-## Contributing
+| | |
+|---|---|
+| `lib/log.js` | the log format, and working out who's inside |
+| `lib/store.js` | the shared folder, and what to do when it's gone |
+| `ui/desk.js` | the check-in desk |
+| `index.js` | the desktop window and settings |
 
-Contributions are welcome! If you find a bug or have a feature request, please open an issue on the [issue tracker](https://github.com/myusername/check-in-app/issues).
-
-## License
-
-This app is licensed under the MIT License. See the [LICENSE](LICENSE) file for details
+The typeface is Bricolage Grotesque, under the SIL Open Font License in `ui/fonts/LICENSE`.

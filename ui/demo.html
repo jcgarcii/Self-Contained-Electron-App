@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Check-In, from Ordina Software Group</title>
+  <meta name="description" content="Visitor sign-in for several entrances, with no server and no database. Try two desks sharing one folder.">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo">
+  <div class="intro">
+    <a class="brand" href="https://ordina-software.com"><svg viewBox="0 0 62 28" width="62" height="28" aria-hidden="true"><circle cx="6" cy="16" r="6"/><circle cx="24" cy="15" r="8"/><circle cx="50" cy="14" r="12"/></svg>Ordina Software Group</a>
+    <h1><span>Two gates.</span> <span>No server.</span> <span>No database.</span></h1>
+    <p>This started with a paper visitor log, two entrances, and an IT department that said no to a server and a database. Both desks below share nothing but a folder. Sign someone in at one, then sign them out at the other.</p>
+  </div>
+  <div class="desks">
+    <div id="a"></div>
+    <div id="b"></div>
+  </div>
+  <div class="folder">
+    <div class="bar"><h2>The shared folder</h2><button type="button" class="link" id="cut">Cut the front gate’s network</button></div>
+    <p>This is the whole system. Each desk only adds lines to its own file, so neither can overwrite the other. Who’s inside is worked out by reading both.</p>
+    <div id="files"></div>
+  </div>
+  <div class="foot">
+    <h2>Got a paper log that has to go?</h2>
+    <a class="go" href="https://calendar.app.google/9fupXpxEvmXHgR837">Book a free call</a>
+    <p>These names are made up, and nothing you type here leaves this page.</p>
+  </div>
+  <script src="../lib/log.js"></script>
+  <script src="desk.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

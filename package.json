@@ -1,18 +1,23 @@
 {
-  "name": "security-electron",
-  "version": "1.0.0",
-  "description": "",
+  "name": "security-check-in",
+  "productName": "Security Check-In",
+  "version": "3.0.0",
+  "description": "Visitor and contractor sign-in for several desks, with a shared folder in place of a database",
+  "author": "José Carlos Garcia",
+  "license": "MIT",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "electron ."
+    "start": "electron .",
+    "test": "node --test",
+    "build": "electron-builder --win zip"
   },
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
-    "electron": "^26.2.4"
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
   },
-  "dependencies": {
-    "electron-log": "^4.4.8"
+  "build": {
+    "appId": "com.ordina-software.check-in",
+    "files": ["index.js", "preload.js", "lib/**", "ui/**"],
+    "win": { "artifactName": "Security-Check-In-${version}.${ext}", "signAndEditExecutable": false }
   }
 }
