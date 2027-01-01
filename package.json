@@ -8,16 +8,25 @@
   "main": "index.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test",
+    "test": "node --test test/log.test.js test/store.test.js",
     "build": "electron-builder --win zip"
   },
   "devDependencies": {
     "electron": "^45.8.3",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
   },
   "build": {
     "appId": "com.ordina-software.check-in",
-    "files": ["index.js", "preload.js", "lib/**", "ui/**"],
-    "win": { "artifactName": "Security-Check-In-${version}.${ext}", "signAndEditExecutable": false }
+    "files": [
+      "index.js",
+      "preload.js",
+      "lib/**",
+      "ui/**"
+    ],
+    "win": {
+      "artifactName": "Security-Check-In-${version}.${ext}",
+      "signAndEditExecutable": false
+    }
   }
 }

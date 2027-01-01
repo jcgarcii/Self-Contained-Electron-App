@@ -15,6 +15,8 @@ The files are plain CSV, one per desk per month. Opening one in Excel can lock i
 
 ## Use it
 
+[Download the latest version for Windows](https://github.com/jcgarcii/Self-Contained-Electron-App/releases/latest), or [try two desks in your browser](https://labs.ordina-software.com/check-in/).
+
 Unzip the app on each computer and open it. Name the site and the desk, and choose the shared folder. Every person who uses a desk needs permission to write to that folder.
 
 The folder holds names and phone numbers. Limit who can open it, and delete old months when you no longer need them.
